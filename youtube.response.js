@@ -1,4 +1,4 @@
-// Build: 2025/3/30 17:50:34
+// Build: 14/12/2026 — fix v1.1
 (() => {
   var Ar = Object.defineProperty;
   var jr = (l, e, t) => e in l ? Ar(l, e, {
@@ -5003,7 +5003,12 @@
           }
           getJSON(e, t = {}) {
               let n = this.getVal(e);
-              return n ? JSON.parse(n) : t
+              if (!n) return t;
+              try {
+                  return JSON.parse(n)
+              } catch {
+                  return t
+              }
           }
           setJSON(e, t) {
               this.setVal(JSON.stringify(e), t)
@@ -5099,7 +5104,19 @@
               t.bodyBytes && (t.body = t.bodyBytes, delete t.bodyBytes), $done(t)
           }
           decodeParams(e) {
-              return typeof $argument == "string" && !$argument.includes("{{{") && Object.assign(e, JSON.parse($argument)), e
+              if (typeof $argument == "string" && $argument.trim() && !$argument.includes("{{{")) {
+                  try {
+                      let s = $argument.trim();
+                      if ((s.startsWith("'") && s.endsWith("'")) || (s.startsWith('"') && s.endsWith('"'))) s = s.slice(1, -1);
+                      if (s.includes('\"')) s = s.replace(/\\"/g, '"');
+                      Object.assign(e, JSON.parse(s));
+                  } catch (t) {
+                      this.debug && this.debug("decodeParams fallback: " + t);
+                  }
+              } else if ($argument && typeof $argument == "object") {
+                  try { Object.assign(e, $argument); } catch (t) {}
+              }
+              return e
           }
       },
       me = De;
@@ -5183,7 +5200,7 @@
       needProcess;
       needSave;
       message;
-      version = "1.0";
+      version = "1.1";
       whiteNo = [];
       blackNo = [];
       whiteEml = [];
@@ -5193,14 +5210,17 @@
       constructor(e, t) {
           this.name = t, this.msgType = e, this.argument = this.decodeArgument(), w.isDebug = Boolean(this.argument.debug), w.debug(this.name);
           let n = w.getJSON("YouTubeAdvertiseInfo");
-          w.debug(`currentVersion:  ${this.version}`), w.debug(`storedVersion:  ${n.version}`), n?.version === this.version && Object.assign(this, n)
+          w.debug(`currentVersion:  ${this.version}`), w.debug(`storedVersion:  ${n.version}`);
+          if (n?.version === this.version)
+              for (let i of ["whiteNo", "blackNo", "whiteEml", "blackEml"])
+                  Array.isArray(n[i]) && (this[i] = n[i]);
       }
       decodeArgument() {
           let e = {
-              lyricLang: "off",
-              captionLang: "off",
-              blockUpload: !0,
-              blockImmersive: !0,
+              lyricLang: "vi",
+              captionLang: "vi",
+              blockUpload: !1,
+              blockImmersive: !1,
               blockShorts: !1,
               debug: !1
           };
@@ -5235,13 +5255,14 @@
           } else w.debug("use $.exit()"), w.exit()
       }
       iterate(e = {}, t, n) {
-          let i = typeof e == "object" ? [e] : [];
+          let i = e && typeof e == "object" ? [e] : [];
           for (; i.length;) {
-              let r = i.pop(),
-                  c = Object.keys(r);
-              for (let a of c) {
+              let r = i.pop();
+              if (!r || typeof r != "object") continue;
+              for (let a of Object.keys(r)) {
                   if (a === t && n(r)) return;
-                  typeof r[a] == "object" && i.push(r[a])
+                  let c = r[a];
+                  c && typeof c == "object" && i.push(c)
               }
           }
       }
@@ -5346,16 +5367,21 @@
                       method: "GET",
                       url: c
                   });
-              if (a.status === 200 && a.body) {
-                  let o = JSON.parse(a.body),
-                      s = " & Translated by Google",
-                      d = o[2].includes(r);
-                  n.text ? (n.text = o[0].map(g => d ? g[0] : g[1] + g[0] || "").join(`\r
+              if (a.status !== 200 || !a.body) return;
+              let o;
+              try {
+                  o = JSON.parse(a.body)
+              } catch {
+                  return
+              }
+              if (!o?.[0]?.length) return;
+              let s = " & Translated by Google",
+                  d = (o[2] || "").includes(r);
+              n.text ? (n.text = o[0].map(g => g[0] || "").join(`
 `), this.iterate(this.message, "footer", g => (g.footer.runs[0].text += s, !0))) : n.runs.length <= o[0].length && (n.runs.forEach((g, b) => {
                       g.text = d ? o[0][b][0] : g.text + `
 ${o[0][b][0]}`
                   }), n.footerLabel += s), this.needProcess = !0
-              }
           }
       },
       ge = class extends oe {
@@ -5383,10 +5409,11 @@ ${o[0][b][0]}`
           }
           addTranslateCaption() {
               let e = this.argument.captionLang;
-              e !== "off" && this.iterate(this.message, "captionTracks", t => {
+              if (e === "off") return;
+              this.iterate(this.message, "captionTracks", t => {
                   let n = t.captionTracks,
                       i = t.audioTracks;
-                  if (Array.isArray(n)) {
+                  if (Array.isArray(n) && n.length) {
                       let c = {
                               [e]: 2,
                               en: 1
@@ -5502,7 +5529,8 @@ ${o[0][b][0]}`
                               }
                           }
                       });
-                      t.subSettings.push(n)
+                      let i = s => s.settingBooleanRenderer?.enableServiceEndpoint?.setClientSettingEndpoint?.settingData?.clientSettingEnum?.item === 151;
+                      t.subSettings.some(i) || (t.subSettings.push(n), this.needProcess = !0)
                   }
               });
               let e = J.create({
@@ -5542,16 +5570,29 @@ ${o[0][b][0]}`
   ]);
 
   function or(l) {
+      let p = l.split("?")[0];
       for (let [e, t] of Yr.entries())
-          if (l.includes(e)) return new t;
+          if (p.endsWith("/" + e) || p.includes("/" + e + "/")) return new t;
       return null
   }
   async function qr() {
-      let l = or(w.request.url);
+      if (typeof $response == "undefined" || !$response) {
+          w.exit();
+          return
+      }
+      if (typeof $request === "undefined" || !$request?.url) {
+          w.exit();
+          return
+      }
+      let l = or($request.url);
       if (l) {
           let e = w.response.bodyBytes;
+          if (!(e instanceof Uint8Array) || e.length === 0) {
+              w.exit();
+              return
+          }
           w.timeStart("fromBinary"), l.fromBinary(e), w.timeEnd("fromBinary"), w.timeStart("modify"), await l.pure(), w.timeEnd("modify"), l.done()
-      } else w.msg("YouTube Enhance", "\u811A\u672C\u9700\u8981\u66F4\u65B0", "\u5916\u90E8\u8D44\u6E90 -> \u5168\u90E8\u66F4\u65B0"), w.exit()
+      } else w.exit()
   }
   qr().catch(l => {
       console.log(l.message), w.exit()
