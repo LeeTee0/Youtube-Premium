@@ -165,15 +165,15 @@
 
     // Popup giới thiệu hiển thị trực tiếp BÊN TRONG ứng dụng Locket
     feature_discovery_popup_config: JSON.stringify({
-      tag: "THAWNGS 2027",
+      tag: "Locket Gold",
       tag_gradient: true,
       tag_style: "gold_gradient",
-      title: "LEE QUANG THANG ✨",
+      title: "Lee Quang Thắng ✨",
       feature_set: [
         {
-          title: "👑 Locket Thawngs 2027 • Gold 60s",
-          body: "Đã kích hoạt Camera Styles, Full Mic & Caption tự chỉnh màu/icon | by Thawngs",
-          imageURL: "https://cdn.phototourl.com/anon/2026-12-16-9e6c1b1b-bfbc-4355-9291-fc3bd40ffbb2.jpg"
+          title: "Locket Thawngs 2027",
+          body: "Locket Gold đã kích hoạt 💛",
+          imageURL: "https://ibb.co/Ld1v4wcP"
         }
       ],
       primary_button_title: "Bắt đầu",
@@ -645,25 +645,9 @@
 
     overlay_items: JSON.stringify([
       {
-        section: "✏️ Tự Chỉnh Chữ, Màu & Icon",
+        section: "👑 Design Thawngs",
         items: [
-          { overlay_id: "caption:standard", source: "local", caption: { type: "standard" } },
-          { overlay_id: "caption:color_palette", source: "local", caption: { type: "color_palette" } },
-          { overlay_id: "caption:music", source: "local", caption: { type: "music" } },
-          { overlay_id: "caption:location", source: "local", caption: { type: "location" } },
-          { overlay_id: "caption:weather", source: "local", caption: { type: "weather" } },
-          { overlay_id: "caption:time", source: "local", caption: { type: "time" } },
-          { overlay_id: "caption:streak", source: "local", caption: { type: "streak" } },
-          { overlay_id: "caption:star_sign", source: "local", caption: { type: "star_sign" } },
-          { overlay_id: "caption:poll", source: "local", caption: { type: "poll" } },
-          { overlay_id: "caption:review", source: "local", caption: { type: "review" } },
-          { overlay_id: "caption:locket_count", source: "local", caption: { type: "locket_count" } },
-        ]
-      },
-      {
-        section: "🦖 Design Thawngs",
-        items: [
-          cap("thawngs_2", "Locket Gold by Thawngs", ["#FFFF66", "#FFFF00"], "💛"),
+          cap("thawngs_2", "Locket Gold by Thawngs", ["#FFFDD0", "#87CEEB"], "💛"),
           cap("thawngs_2027", "Thawngs 2027", ["#0F172A", "#F59E0B"], "🔥")
         ]
       },
