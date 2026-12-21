@@ -1,0 +1,50 @@
+#!name=Locket Gold
+#!desc=Bóc Locket Gold, Camera Styles, caption AI & photobooth — Lê Quang Thắng
+#!category=App
+#!author=Venice
+#!homepage=https://chunn-suite.leo-vance-lab10.workers.dev/
+
+[Rule]
+# Ép QUIC/UDP về TCP để MITM + URL Rewrite ăn
+AND,((DOMAIN,api.locketcamera.com), (PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,us-central1-locket-4252a.cloudfunctions.net), (PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,firebaseremoteconfig.googleapis.com), (PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,api.revenuecat.com), (PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,api.rc-backup.com), (PROTOCOL,UDP)),REJECT
+DOMAIN,api.locketcamera.com,DIRECT
+DOMAIN,us-central1-locket-4252a.cloudfunctions.net,DIRECT
+
+[URL Rewrite]
+# Caption AI + Camera Styles qua Worker (307 giữ nguyên POST body) & ảnh Photobooth
+^https:\/\/(?:us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/(?:[^?#]*\/)?generateCaption(?:\?.*)?$ 'https://chunn-suite.leo-vance-lab10.workers.dev/generateCaption' 307
+^https:\/\/(?:us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/(?:[^?#]*\/)?createFilter(?:\?.*)?$ 'https://chunn-suite.leo-vance-lab10.workers.dev/createFilter' 307
+^https:\/\/api\.locketcamera\.com\/media\/pb-result\/([a-f0-9]{32}\.jpg(?:\?[^\s#]*)?)$ 'https://chunn-suite.leo-vance-lab10.workers.dev/pb-result/$1' 302
+
+[Header Rewrite]
+# Xóa cache để ép nhận trạng thái Gold mới
+http-request ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del X-RevenueCat-ETag
+http-request ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del x-revenuecat-etag
+http-request ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del If-None-Match
+http-request ^https?:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del If-Modified-Since
+http-request ^https?:\/\/api\.rc-backup\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del X-RevenueCat-ETag
+http-request ^https?:\/\/api\.rc-backup\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del x-revenuecat-etag
+http-request ^https?:\/\/api\.rc-backup\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del If-None-Match
+http-request ^https?:\/\/api\.rc-backup\.com\/.+\/(receipts$|subscribers(\/.*)?\/?) header-del If-Modified-Since
+http-request ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del If-None-Match
+http-request ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del if-none-match
+http-request ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del If-Modified-Since
+http-request ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del if-modified-since
+http-request ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del x-goog-if-none-match
+http-request ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del X-Goog-If-None-Match
+
+[Script]
+# Gold, Camera Styles, Remote Config
+LQT_Locket_Cfg_Req = type=http-request, pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*, script-path=https://raw.githubusercontent.com/LeeTee0/Youtube-Premium/refs/heads/main/Thawngs_Locket.js?v=2.2.68, timeout=60
+LQT_Locket_Cfg_Res = type=http-response, pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*, script-path=https://raw.githubusercontent.com/LeeTee0/Youtube-Premium/refs/heads/main/Thawngs_Locket.js?v=2.2.68, requires-body=1, max-size=-1, timeout=60
+LQT_Locket_RC_Hdr = type=http-request, pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/LeeTee0/Youtube-Premium/refs/heads/main/revenuecat_multi.js?v=2.2.68, timeout=60
+LQT_Locket_RC_Main = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/LeeTee0/Youtube-Premium/refs/heads/main/revenuecat_multi.js?v=2.2.68, requires-body=1, max-size=-1, timeout=60
+LQT_Locket_RC_Bak = type=http-response, pattern=^https:\/\/api\.rc-backup\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/LeeTee0/Youtube-Premium/refs/heads/main/revenuecat_multi.js?v=2.2.68, requires-body=1, max-size=-1, timeout=60
+LQT_Locket_Badge = type=http-response, pattern=^https?:\/\/api\.locketcamera\.com\/fetchUserV2(?:\?.*)?$, script-path=https://raw.githubusercontent.com/LeeTee0/Youtube-Premium/refs/heads/main/Thawngs_Badge.js?v=2.2.68, requires-body=1, max-size=-1, timeout=5
+
+[MITM]
+hostname = %APPEND% api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, firebaseremoteconfig.googleapis.com, api.revenuecat.com, api.rc-backup.com
