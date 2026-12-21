@@ -269,137 +269,6 @@ function selectedWidgetConfig(entries, frameUrl) {
 }
 
 // ============================================================
-// DỮ LIỆU OVERLAY & CAPTION TỰ CHỈNH (CHỮ + MÀU + ICON) + 2027
-// ============================================================
-function cap(id, text, colors, emoji, textColor) {
-  return {
-    overlay_id: "caption:" + id,
-    source: "remote",
-    caption: {
-      background: { colors: colors },
-      icon: { data: emoji || "", type: "emoji" },
-      max_lines: 1,
-      text: text,
-      text_color: textColor || "#FFFFFFE6",
-      type: "static_content"
-    }
-  };
-}
-
-function customCap(id, placeholder, colors, emoji) {
-  return {
-    overlay_id: "caption:" + id,
-    source: "remote",
-    caption: {
-      background: { colors: colors },
-      icon: { data: emoji || "✏️", type: "emoji" },
-      max_lines: 2,
-      placeholder: placeholder,
-      text: "",
-      text_color: "#FFFFFF",
-      type: "custom_text",
-      editable: true,
-      allows_custom_color: true,
-      allows_custom_emoji: true
-    }
-  };
-}
-
-function buildDefaultOverlayItems() {
-  return [
-    {
-      section: "🦖 Design Thawngs",
-      items: [
-        cap("thawngs_2", "Locket Gold by Thawngs", ["#FFFF66", "#FFFF00"], "💛"),
-        cap("thawngs_2027", "Thawngs 2027", ["#0F172A", "#F59E0B"], "🔥")
-      ]
-    },
-    {
-      section: "🎆 Chào 2027",
-      items: [
-        cap("hello_2027", "Hello 2027!", ["#DC2626", "#F59E0B"], "🎆"),
-        cap("countdown_2027", "Countdown 2027", ["#1E1B4B", "#7C3AED"], "🥂"),
-        cap("manifest_2027", "Manifest 2027 giàu to", ["#065F46", "#F59E0B"], "💰"),
-        cap("tet_2027", "Tết 2027 tới rồi", ["#B91C1C", "#FBBF24"], "🧧"),
-        cap("dinh_mui_2027", "Đinh Mùi bứt phá", ["#991B1B", "#F97316"], "🐐"),
-        cap("new_me_2027", "2027 phiên bản mới", ["#312E81", "#38BDF8"], "✨"),
-        cap("li_xi_2027", "Xin nhẹ phong bao lì xì", ["#DC2626", "#EF4444"], "🧧"),
-        cap("van_su_2027", "2027 vạn sự như ý", ["#BE185D", "#F472B6"], "🌸"),
-        cap("thoat_e_2027", "2027 thoát ế thành công", ["#E11D48", "#FB7185"], "💘"),
-        cap("khong_deadline_2027", "2027 né hết deadline", ["#0F766E", "#2DD4BF"], "🕊️"),
-        cap("christmas_day_2026", "Giáng sinh an lành", ["#E53935", "#A81818"], "🎄")
-      ]
-    },
-    {
-      section: "🔥 Gen Z & Trend TikTok",
-      items: [
-        cap("dinh_noc", "Đỉnh nóc kịch trần", ["#EA580C", "#FACC15"], "🔥"),
-        cap("vo_tri", "Khoảnh khắc vô tri", ["#475569", "#94A3B8"], "🫠"),
-        cap("kiep_nan_82", "Kiếp nạn thứ 82", ["#7F1D1D", "#EF4444"], "🌪️"),
-        cap("chua_lanh", "Đi chữa lành", ["#047857", "#34D399"], "🌿"),
-        cap("mai_keo", "Mãi keo mãi mận", ["#9D174D", "#F472B6"], "💅"),
-        cap("flex_nhe", "Flex nhẹ thôi nha", ["#1D4ED8", "#38BDF8"], "💎"),
-        cap("toi_cong_chuyen", "Tới công chuyện luôn", ["#B91C1C", "#F97316"], "🚨"),
-        cap("het_nuoc_cham", "Ngon hết nước chấm", ["#0F766E", "#2DD4BF"], "👌"),
-        cap("chay_pho", "Lên đồ cháy phố", ["#18181B", "#F59E0B"], "⚡"),
-        cap("over_hop", "Over hợp luôn á", ["#6D28D9", "#EC4899"], "✨"),
-        cap("toang_that_roi", "Toang thật rồi", ["#F44336", "#B71C1C"], "🐉"),
-        cap("hong_drama", "Hóng drama", ["#8A2387", "#F27121"], "🍿"),
-        cap("cuoi_vcl", "Cười vcl m oi", ["#F7971E", "#FFEE58"], "😂", "#000000E6"),
-        cap("vl_m_oi", "vl m ơi?", ["#1F1C2C", "#C9D6FF"], "😳"),
-        cap("check_var", "Check VAR liền", ["#11998E", "#38EF7D"], "📺"),
-        cap("oach_xa_lach", "oách xà lách", ["#11998E", "#38EF7D"], "🥬"),
-        cap("het_cuu", "Này là hết cứu", ["#607D8B", "#455A64"], "❌"),
-        cap("dien_anh", "Quá là điện ảnh", ["#26A69A", "#00897B"], "🎬"),
-        cap("deadline", "Deadline dí tụt quần", ["#ED213A", "#93291E"], "🔥"),
-        cap("tien_dau_ma_tieu", "Tiền đâu mà tiêu", ["#11998E", "#38EF7D"], "💸"),
-        cap("ua_alo", "Ủa alo", ["#8E2DE2", "#4A00E0"], "📞"),
-        cap("ua_alo_2", "Ủa alo?", ["#9C27B0", "#7B1FA2"], "❓"),
-        cap("tinh_hoa_hoi_tu", "Tinh hoa hội tụ", ["#FFD700", "#FF8C00"], "✨", "#000000E6"),
-        cap("ngoan_xinh_yeu", "Ngoan xinh yêu của ai?", ["#FFAFBD", "#FFC3A0"], "🌸", "#000000E6")
-      ]
-    },
-    {
-      section: "💕 Tình Yêu & Tâm Trạng",
-      items: [
-        cap("com_tro", "Phát cơm tró nhẹ", ["#E11D48", "#FDA4AF"], "🍚"),
-        cap("me_chu_e", "Mê chữ ê kéo dài", ["#DB2777", "#F9A8D4"], "😍"),
-        cap("em_nho_anhh", "em nhớ anhh", ["#FF6B81", "#FFB3C6"], "🥺"),
-        cap("i_love_you", "i love you", ["#FF8FAB", "#FFE5EC"], "💗"),
-        cap("cho_hun_mieng", "cho hun miếng coi", ["#F3AFC7", "#F4C9BB"], "😘"),
-        cap("muon_duoc_om", "Muốn được ôm", ["#FF9A9E", "#FECFEF"], "🫂"),
-        cap("iu_thi_noi", "iu thì nói, đừng có ngại", ["#FFD166", "#FFF3D0"], "🤭", "#000000E6"),
-        cap("dating_time", "Dating Time!", ["#E91E63", "#F44336"], "💕"),
-        cap("het_pin", "Hết pin cần sạc gấp", ["#334155", "#64748B"], "🪫"),
-        cap("an_cu", "Tạm ẩn cư vài hôm", ["#1E293B", "#475569"], "😶‍🌫️"),
-        cap("on_that", "Bất ổn thật sự", ["#636363", "#A2AB58"], "🫠"),
-        cap("khong_cam_xuc", "Không cảm xúc", ["#434343", "#000000"], "🗿"),
-        cap("overthinking", "Overthinking vai chưởng", ["#2C3E50", "#4CA1AF"], "🤯")
-      ]
-    },
-    {
-      section: "🎨 Decorative & Check-in",
-      items: [
-        cap("good_morning", "Good morning", ["#EF7402", "#EABF0F"], "☀️"),
-        cap("goodnight", "Goodnight", ["#370C6F", "#575CD4"], "🌙"),
-        cap("ootd", "OOTD", ["#FFFFFF", "#DBDBDB"], "🕶", "#101010E6"),
-        cap("miss_you", "Miss you", ["#EC0C00", "#FF493F"], "🥰"),
-        cap("party_time", "Party Time!", ["#5EFFF5", "#FCFF57"], "🪩", "#000000E6"),
-        cap("coffee_time", "Coffee Time!", ["#4E342E", "#8D6E63"], "☕"),
-        cap("mixue_time", "Mixue Time!", ["#FFF9C4", "#F8BBD0"], "🍦", "#000000E6"),
-        cap("locket_time", "Locket Time!", ["#ECEFF1", "#B3E5FC"], "📷", "#000000E6"),
-        cap("checkin_haiphong", "Hải Phòng City 🌊", ["#0F2027", "#2C5364"], "⚓"),
-        cap("checkin_dalat", "Đà Lạt Sương Mù ☕", ["#134E5E", "#71B280"], "🌲"),
-        cap("checkin_hanoi", "Hà Nội 36 Phố Phường 🏮", ["#C33764", "#1D2671"], "🏮"),
-        cap("checkin_saigon", "Sài Gòn Hoa Lệ 🏙️", ["#FF416C", "#FF4B2B"], "🏙️"),
-        cap("location_tokyo", "Shinjuku, Tokyo 🇯🇵", ["#ED213A", "#93291E"], "⛩️"),
-        cap("location_paris", "Tháp Eiffel, Paris 🇫🇷", ["#141E30", "#243B55"], "🗼")
-      ]
-    }
-  ];
-}
-
-// ============================================================
 // LUỒNG CHÍNH (BỌC TRY/CATCH NGOÀI CÙNG ĐỂ AN TOÀN KHI PARSE)
 // ============================================================
 (function () {
@@ -860,8 +729,152 @@ function buildDefaultOverlayItems() {
       android_gold_subscription_override: "true"
     });
 
+    // ============================================================
     // 8. OVERLAY & CAPTION TỰ CHỈNH (CHỮ + MÀU + ICON) + 2027
-    var overlaySections = buildDefaultOverlayItems();
+    // ============================================================
+    function cap(id, text, colors, emoji, textColor) {
+      return {
+        overlay_id: "caption:" + id,
+        source: "remote",
+        caption: {
+          background: { colors: colors },
+          icon: { data: emoji || "", type: "emoji" },
+          max_lines: 1,
+          text: text,
+          text_color: textColor || "#FFFFFFE6",
+          type: "static_content"
+        }
+      };
+    }
+
+    function customCap(id, placeholder, colors, emoji) {
+      return {
+        overlay_id: "caption:" + id,
+        source: "remote",
+        caption: {
+          background: { colors: colors },
+          icon: { data: emoji || "✏️", type: "emoji" },
+          max_lines: 2,
+          placeholder: placeholder,
+          text: "",
+          text_color: "#FFFFFF",
+          type: "custom_text",
+          editable: true,
+          allows_custom_color: true,
+          allows_custom_emoji: true
+        }
+      };
+    }
+
+    var overlaySections = [
+      {
+        section: "✏️ Tự Chỉnh Chữ, Màu & Icon",
+        items: [
+          { overlay_id: "caption:standard", source: "local", caption: { type: "standard" } },
+          { overlay_id: "caption:color_palette", source: "local", caption: { type: "color_palette" } },
+          { overlay_id: "caption:music", source: "local", caption: { type: "music" } },
+          { overlay_id: "caption:location", source: "local", caption: { type: "location" } },
+          { overlay_id: "caption:weather", source: "local", caption: { type: "weather" } },
+          { overlay_id: "caption:time", source: "local", caption: { type: "time" } },
+          { overlay_id: "caption:streak", source: "local", caption: { type: "streak" } },
+          { overlay_id: "caption:star_sign", source: "local", caption: { type: "star_sign" } },
+          { overlay_id: "caption:poll", source: "local", caption: { type: "poll" } },
+          { overlay_id: "caption:review", source: "local", caption: { type: "review" } },
+          { overlay_id: "caption:locket_count", source: "local", caption: { type: "locket_count" } }
+        ]
+      },
+      {
+        section: "🦖 Design Thawngs",
+        items: [
+          cap("thawngs_2", "Locket Gold by Thawngs", ["#FFFF66", "#FFFF00"], "💛"),
+          cap("thawngs_3", "I'm Lee Quang Thang", ["#99FFFF", "#66FFFF", "#66FF33"], "👑"),
+          cap("thawngs_2027", "Thawngs 2027", ["#0F172A", "#F59E0B"], "🔥")
+        ]
+      },
+      {
+        section: "🎆 Chào 2027",
+        items: [
+          cap("hello_2027", "Hello 2027!", ["#DC2626", "#F59E0B"], "🎆"),
+          cap("countdown_2027", "Countdown 2027", ["#1E1B4B", "#7C3AED"], "🥂"),
+          cap("manifest_2027", "Manifest 2027 giàu to", ["#065F46", "#F59E0B"], "💰"),
+          cap("tet_2027", "Tết 2027 tới rồi", ["#B91C1C", "#FBBF24"], "🧧"),
+          cap("dinh_mui_2027", "Đinh Mùi bứt phá", ["#991B1B", "#F97316"], "🐐"),
+          cap("new_me_2027", "2027 phiên bản mới", ["#312E81", "#38BDF8"], "✨"),
+          cap("li_xi_2027", "Xin nhẹ phong bao lì xì", ["#DC2626", "#EF4444"], "🧧"),
+          cap("van_su_2027", "2027 vạn sự như ý", ["#BE185D", "#F472B6"], "🌸"),
+          cap("thoat_e_2027", "2027 thoát ế thành công", ["#E11D48", "#FB7185"], "💘"),
+          cap("khong_deadline_2027", "2027 né hết deadline", ["#0F766E", "#2DD4BF"], "🕊️"),
+          cap("christmas_day_2026", "Giáng sinh an lành", ["#E53935", "#A81818"], "🎄")
+        ]
+      },
+      {
+        section: "🔥 Gen Z & Trend TikTok",
+        items: [
+          cap("dinh_noc", "Đỉnh nóc kịch trần", ["#EA580C", "#FACC15"], "🔥"),
+          cap("vo_tri", "Khoảnh khắc vô tri", ["#475569", "#94A3B8"], "🫠"),
+          cap("kiep_nan_82", "Kiếp nạn thứ 82", ["#7F1D1D", "#EF4444"], "🌪️"),
+          cap("chua_lanh", "Đi chữa lành", ["#047857", "#34D399"], "🌿"),
+          cap("mai_keo", "Mãi keo mãi mận", ["#9D174D", "#F472B6"], "💅"),
+          cap("flex_nhe", "Flex nhẹ thôi nha", ["#1D4ED8", "#38BDF8"], "💎"),
+          cap("toi_cong_chuyen", "Tới công chuyện luôn", ["#B91C1C", "#F97316"], "🚨"),
+          cap("het_nuoc_cham", "Ngon hết nước chấm", ["#0F766E", "#2DD4BF"], "👌"),
+          cap("chay_pho", "Lên đồ cháy phố", ["#18181B", "#F59E0B"], "⚡"),
+          cap("over_hop", "Over hợp luôn á", ["#6D28D9", "#EC4899"], "✨"),
+          cap("toang_that_roi", "Toang thật rồi", ["#F44336", "#B71C1C"], "🐉"),
+          cap("hong_drama", "Hóng drama", ["#8A2387", "#F27121"], "🍿"),
+          cap("cuoi_vcl", "Cười vcl m oi", ["#F7971E", "#FFEE58"], "😂", "#000000E6"),
+          cap("vl_m_oi", "vl m ơi?", ["#1F1C2C", "#C9D6FF"], "😳"),
+          cap("check_var", "Check VAR liền", ["#11998E", "#38EF7D"], "📺"),
+          cap("oach_xa_lach", "oách xà lách", ["#11998E", "#38EF7D"], "🥬"),
+          cap("het_cuu", "Này là hết cứu", ["#607D8B", "#455A64"], "❌"),
+          cap("dien_anh", "Quá là điện ảnh", ["#26A69A", "#00897B"], "🎬"),
+          cap("deadline", "Deadline dí tụt quần", ["#ED213A", "#93291E"], "🔥"),
+          cap("tien_dau_ma_tieu", "Tiền đâu mà tiêu", ["#11998E", "#38EF7D"], "💸"),
+          cap("ua_alo", "Ủa alo", ["#8E2DE2", "#4A00E0"], "📞"),
+          cap("ua_alo_2", "Ủa alo?", ["#9C27B0", "#7B1FA2"], "❓"),
+          cap("tinh_hoa_hoi_tu", "Tinh hoa hội tụ", ["#FFD700", "#FF8C00"], "✨", "#000000E6"),
+          cap("ngoan_xinh_yeu", "Ngoan xinh yêu của ai?", ["#FFAFBD", "#FFC3A0"], "🌸", "#000000E6")
+        ]
+      },
+      {
+        section: "💕 Tình Yêu & Tâm Trạng",
+        items: [
+          cap("com_tro", "Phát cơm tró nhẹ", ["#E11D48", "#FDA4AF"], "🍚"),
+          cap("me_chu_e", "Mê chữ ê kéo dài", ["#DB2777", "#F9A8D4"], "😍"),
+          cap("em_nho_anhh", "em nhớ anhh", ["#FF6B81", "#FFB3C6"], "🥺"),
+          cap("i_love_you", "i love you", ["#FF8FAB", "#FFE5EC"], "💗"),
+          cap("cho_hun_mieng", "cho hun miếng coi", ["#F3AFC7", "#F4C9BB"], "😘"),
+          cap("muon_duoc_om", "Muốn được ôm", ["#FF9A9E", "#FECFEF"], "🫂"),
+          cap("iu_thi_noi", "iu thì nói, đừng có ngại", ["#FFD166", "#FFF3D0"], "🤭", "#000000E6"),
+          cap("dating_time", "Dating Time!", ["#E91E63", "#F44336"], "💕"),
+          cap("het_pin", "Hết pin cần sạc gấp", ["#334155", "#64748B"], "🪫"),
+          cap("an_cu", "Tạm ẩn cư vài hôm", ["#1E293B", "#475569"], "😶‍🌫️"),
+          cap("on_that", "Bất ổn thật sự", ["#636363", "#A2AB58"], "🫠"),
+          cap("khong_cam_xuc", "Không cảm xúc", ["#434343", "#000000"], "🗿"),
+          cap("overthinking", "Overthinking vai chưởng", ["#2C3E50", "#4CA1AF"], "🤯")
+        ]
+      },
+      {
+        section: "🎨 Decorative & Check-in",
+        items: [
+          cap("good_morning", "Good morning", ["#EF7402", "#EABF0F"], "☀️"),
+          cap("goodnight", "Goodnight", ["#370C6F", "#575CD4"], "🌙"),
+          cap("ootd", "OOTD", ["#FFFFFF", "#DBDBDB"], "🕶", "#101010E6"),
+          cap("miss_you", "Miss you", ["#EC0C00", "#FF493F"], "🥰"),
+          cap("party_time", "Party Time!", ["#5EFFF5", "#FCFF57"], "🪩", "#000000E6"),
+          cap("coffee_time", "Coffee Time!", ["#4E342E", "#8D6E63"], "☕"),
+          cap("mixue_time", "Mixue Time!", ["#FFF9C4", "#F8BBD0"], "🍦", "#000000E6"),
+          cap("locket_time", "Locket Time!", ["#ECEFF1", "#B3E5FC"], "📷", "#000000E6"),
+          cap("checkin_haiphong", "Hải Phòng City 🌊", ["#0F2027", "#2C5364"], "⚓"),
+          cap("checkin_dalat", "Đà Lạt Sương Mù ☕", ["#134E5E", "#71B280"], "🌲"),
+          cap("checkin_hanoi", "Hà Nội 36 Phố Phường 🏮", ["#C33764", "#1D2671"], "🏮"),
+          cap("checkin_saigon", "Sài Gòn Hoa Lệ 🏙️", ["#FF416C", "#FF4B2B"], "🏙️"),
+          cap("location_tokyo", "Shinjuku, Tokyo 🇯🇵", ["#ED213A", "#93291E"], "⛩️"),
+          cap("location_paris", "Tháp Eiffel, Paris 🇫🇷", ["#141E30", "#243B55"], "🗼")
+        ]
+      }
+    ];
+
     if (activeCustomCaptions.length > 0) {
       var customItems = [];
       for (var ci = 0; ci < activeCustomCaptions.length && ci < 10; ci++) {
@@ -903,18 +916,22 @@ function buildDefaultOverlayItems() {
       music_caption_enabled: "true",
       music_caption_song_preview_enabled: "true",
       link_caption_link_enabled: "true",
+
       overlays_v2_config: JSON.stringify({
         suggestions_enabled: true,
         custom_text_enabled: true,
         custom_color_enabled: true,
         custom_emoji_enabled: true
       }),
+
+      // Đưa standard, color_palette, custom lên đầu để luôn hiện nút gõ chữ + chọn màu + icon
       overlay_dynamic_captions: JSON.stringify([
         "standard", "color_palette", "custom", "music", "location", "weather",
         "time", "streak", "star_sign", "poll", "review", "locket_count",
         "party_time", "good_morning", "goodnight", "ootd", "miss_you",
         "thawngs_1", "thawngs_2027", "hello_2027", "tet_2027"
       ]),
+
       overlay_items: JSON.stringify(overlaySections)
     });
 
