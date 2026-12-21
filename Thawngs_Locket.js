@@ -178,7 +178,7 @@
             title: "Locket Thawngs 2027",
             body: "Locket Gold đã kích hoạt 💛",
             // Nhớ đổi sang link ảnh trực tiếp (https://i.ibb.co/.../*.png hoặc .jpg) để hiện ảnh
-            imageURL: "https://ibb.co/Ld1v4wcP"
+            imageURL: "https://i.ibb.co/JjHCXLGd/download.jpg"
           }
         ],
         primary_button_title: "Bắt đầu",
